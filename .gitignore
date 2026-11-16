@@ -1,0 +1,94 @@
+# =============================================================================
+# SECRETS: never commit. Patterns match ANYWHERE in the tree, not just data/,
+# so a secret moved out of the dev folder is still ignored.
+# Only *.example / *.sample / *.template env files may be committed, and they
+# must contain placeholders, never real values.
+# =============================================================================
+
+# Env files (.env, .env.local, .env.production, privy.env, studio.env, ...)
+.env
+.env.*
+*.env
+!.env.example
+!.env.sample
+!.env.template
+!*.env.example
+
+# Generated or supplied secrets
+*secret*
+*secrets*
+!**/src/**/*secret*.ts
+!**/test/**/*secret*.ts
+dev-secrets.json
+credentials*.json
+service-account*.json
+*.keystore
+keystore/
+.keys/
+
+# Keys and certificates (TLS, wallets, SSH, signing)
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+*.mnemonic
+*.seed
+
+# Foundry / Hardhat deploy state that can hold private keys or RPC URLs with API keys
+packages/boltevm-contracts/broadcast/
+**/broadcast/**/run-*.json
+.secret
+.secrets
+
+# =============================================================================
+# Local data: databases, uploads, backups (can hold customer emails, orders,
+# session hashes and wallet addresses)
+# =============================================================================
+data/
+local_store/
+backups/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal
+media/uploads/
+
+# =============================================================================
+# Build output and caches
+# =============================================================================
+node_modules/
+.pnpm-store/
+.bun/
+.turbo/
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+packages/boltevm-contracts/cache/
+packages/boltevm-contracts/out/
+
+# Logs (may contain request data)
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+bun.lockb.bak
+
+# OS / editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

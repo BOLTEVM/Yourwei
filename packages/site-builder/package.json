@@ -1,0 +1,34 @@
+{
+  "name": "@yourwei/site-builder",
+  "version": "0.1.0",
+  "description": "Visual website builder document model (AST), ThemeEngine, and zero-tracker edge HTML compiler for Yourwei storefronts",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "types": "./src/*.ts",
+      "import": "./src/*.ts",
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yourwei/core": "workspace:*",
+    "@yourwei/anti-scraping": "workspace:*",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "bun-types": "latest",
+    "typescript": "^5.7.3"
+  }
+}

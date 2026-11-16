@@ -1,0 +1,55 @@
+# Yourwei custom-domain edge: Caddy terminates TLS for every merchant domain
+# and proxies to the Bun edge on 127.0.0.1:8080.
+#
+# Required environment (Caddy substitutes {$VAR} when it loads this file):
+#   ACME_EMAIL               contact address for the ACME account
+#   YOURWEI_TLS_ASK_TOKEN    same value the edge process gets (>= 32 chars)
+#
+# Caddy's `ask` cannot send request headers, so the token travels as a query
+# parameter on a loopback-only URL. Caddy appends &domain=<name> itself.
+
+{
+	email {$ACME_EMAIL}
+
+	on_demand_tls {
+		# 200 = issue, anything else = refuse. The edge answers 200 only for
+		# domains whose DNS ownership is verified, so nobody can burn the ACME
+		# rate limit by pointing random names at this server.
+		ask http://127.0.0.1:8080/__tls/ask?token={$YOURWEI_TLS_ASK_TOKEN}
+	}
+}
+
+# Plain HTTP: ACME HTTP-01 challenges are answered by Caddy before this block;
+# everything else is redirected to HTTPS.
+http:// {
+	redir https://{host}{uri} 308
+}
+
+# Any hostname. A certificate is obtained on the first TLS handshake, if the
+# ask endpoint approves it.
+https:// {
+	tls {
+		on_demand
+	}
+
+	# Internal endpoints are never reachable from the internet. Prometheus
+	# scrapes /__metrics on 127.0.0.1:8080 directly (bearer EDGE_METRICS_TOKEN).
+	@internal path /__tls/* /__healthz /__metrics
+	respond @internal 404
+
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8080 {
+		# Host is passed through unchanged by default; the edge routes on it.
+		# Caddy replaces any client-sent X-Forwarded-For with the real peer
+		# address (no trusted_proxies configured), so the edge can trust the
+		# right-most entry with YOURWEI_TRUST_PROXY=1.
+		health_uri /__healthz
+		health_interval 10s
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+}

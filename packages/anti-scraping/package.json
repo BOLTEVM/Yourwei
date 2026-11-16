@@ -1,0 +1,15 @@
+{
+  "name": "@yourwei/anti-scraping",
+  "version": "1.0.0",
+  "description": "Anti-AI scraping, steganographic watermarking, and EIP-712 provenance anchoring for Yourwei",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "bun test",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yourwei/core": "workspace:*",
+    "@yourwei/boltevm-contracts": "workspace:*"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@yourwei/agents",
+  "version": "1.0.0",
+  "description": "Multi-agent storefront operating system with hybrid local/BYOK LLM router and safety guardrails",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "bun test",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yourwei/core": "workspace:*",
+    "@yourwei/fulfillment": "workspace:*",
+    "@yourwei/anti-scraping": "workspace:*"
+  }
+}

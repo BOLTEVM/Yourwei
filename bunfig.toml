@@ -1,0 +1,11 @@
+[install]
+# Ensure exact dependency versions
+exact = true
+# Enable symlinking of workspaces
+link = true
+
+[test]
+# Root for test discovery
+root = "."
+# Maximum timeout per test in milliseconds
+timeout = 10000

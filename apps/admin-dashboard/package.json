@@ -1,0 +1,25 @@
+{
+  "name": "@yourwei/admin-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Platform operator console: wallet sign-in for allowlisted operators, domains, notification outbox and ops-worker status",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "bun test",
+    "start": "bun run src/server.ts",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yourwei/core": "workspace:*",
+    "@yourwei/database": "workspace:*",
+    "@yourwei/fulfillment": "workspace:*",
+    "@yourwei/domain-manager": "workspace:*",
+    "@yourwei/auth": "workspace:*",
+    "@yourwei/notifications": "workspace:*",
+    "@yourwei/observability": "workspace:*"
+  },
+  "devDependencies": {
+    "viem": "^2.21.0"
+  }
+}

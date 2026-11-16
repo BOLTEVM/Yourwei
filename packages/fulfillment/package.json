@@ -1,0 +1,15 @@
+{
+  "name": "@yourwei/fulfillment",
+  "version": "1.0.0",
+  "description": "Physical inventory reservation, dimensional shipping, and calendar service booking for Yourwei",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "bun test",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@yourwei/core": "workspace:*",
+    "@yourwei/payment-rails": "workspace:*"
+  }
+}

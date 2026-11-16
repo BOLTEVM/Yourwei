@@ -1,0 +1,47 @@
+{
+  "name": "yourwei-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yourwei powered by Boltevm \u2014 Sovereign Agentic Storefront Factory Monorepo",
+  "author": "Yourwei Protocol Engine",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "tools/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "bun test packages/* test/m1 test/e2e",
+    "test:turbo": "turbo run test",
+    "test:m1": "bun test test/m1",
+    "test:e2e": "bun test test/e2e/",
+    "test:tier1": "bun test test/e2e/tier1_features/",
+    "test:tier2": "bun test test/e2e/tier2_boundaries/",
+    "test:tier3": "bun test test/e2e/tier3_pairwise/",
+    "test:tier4": "bun test test/e2e/tier4_scenarios/",
+    "test:real": "bun test test/e2e/tier7_real",
+    "lint": "turbo run lint",
+    "clean": "turbo run clean && bun run clean:local",
+    "clean:local": "bun -e \"const fs = require('fs'); ['dist', '.turbo', 'node_modules/.cache'].forEach(p => fs.rmSync(p, { recursive: true, force: true }));\"",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,sol}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,json,md,sol}\"",
+    "db:generate": "bun run --filter @yourwei/database db:generate",
+    "db:migrate": "bun run --filter @yourwei/database db:migrate",
+    "db:seed": "bun run --filter @yourwei/database db:seed"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "bun-types": "latest",
+    "prettier": "^3.3.3",
+    "turbo": "^2.4.0",
+    "typescript": "^5.7.3",
+    "viem": "^2.21.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "bun": ">=1.1.0"
+  }
+}

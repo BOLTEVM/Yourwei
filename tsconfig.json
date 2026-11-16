@@ -1,0 +1,56 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@yourwei/core": ["packages/core/src/index.ts"],
+      "@yourwei/core/*": ["packages/core/src/*"],
+      "@yourwei/database": ["packages/database/src/index.ts"],
+      "@yourwei/database/*": ["packages/database/src/*"],
+      "@yourwei/anti-scraping": ["packages/anti-scraping/src/index.ts"],
+      "@yourwei/anti-scraping/*": ["packages/anti-scraping/src/*"],
+      "@yourwei/payment-rails": ["packages/payment-rails/src/index.ts"],
+      "@yourwei/payment-rails/*": ["packages/payment-rails/src/*"],
+      "@yourwei/fulfillment": ["packages/fulfillment/src/index.ts"],
+      "@yourwei/fulfillment/*": ["packages/fulfillment/src/*"],
+      "@yourwei/agents": ["packages/agents/src/index.ts"],
+      "@yourwei/agents/*": ["packages/agents/src/*"],
+      "@yourwei/boltevm-contracts": ["packages/boltevm-contracts/src/index.ts"],
+      "@yourwei/boltevm-contracts/*": ["packages/boltevm-contracts/src/*"],
+      "@yourwei/storefront-runtime": ["apps/storefront-runtime/src/index.ts"],
+      "@yourwei/factory-portal": ["apps/factory-portal/src/index.ts"],
+      "@yourwei/admin-dashboard": ["apps/admin-dashboard/src/index.ts"],
+      "@yourwei/cli": ["tools/cli/src/index.ts"],
+      "@yourwei/site-builder": ["packages/site-builder/src/index.ts"],
+      "@yourwei/site-builder/*": ["packages/site-builder/src/*"],
+      "@yourwei/domain-manager": ["packages/domain-manager/src/index.ts"],
+      "@yourwei/domain-manager/*": ["packages/domain-manager/src/*"],
+      "@yourwei/auth": ["packages/auth/src/index.ts"],
+      "@yourwei/auth/*": ["packages/auth/src/*"],
+      "@yourwei/media": ["packages/media/src/index.ts"],
+      "@yourwei/media/*": ["packages/media/src/*"],
+      "@yourwei/observability": ["packages/observability/src/index.ts"],
+      "@yourwei/observability/*": ["packages/observability/src/*"],
+      "@yourwei/notifications": ["packages/notifications/src/index.ts"],
+      "@yourwei/notifications/*": ["packages/notifications/src/*"],
+      "@yourwei/media-cdn": ["apps/media-cdn/src/index.ts"],
+      "@yourwei/media-cdn/*": ["apps/media-cdn/src/*"],
+      "@yourwei/ops-worker": ["apps/ops-worker/src/index.ts"],
+      "@yourwei/ops-worker/*": ["apps/ops-worker/src/*"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*",
+    "packages/*/test/**/*",
+    "apps/*/src/**/*",
+    "tools/*/src/**/*",
+    "test/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".turbo",
+    "packages/boltevm-contracts/contracts",
+    "packages/boltevm-contracts/out"
+  ]
+}
