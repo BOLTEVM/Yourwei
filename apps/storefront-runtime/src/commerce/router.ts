@@ -425,6 +425,7 @@ export function createCommerceRouter(opts: CommerceOptions): (req: Request, ctx:
       buyer: cp.buyer,
       minAmountWei: BigInt(cp.quotedWei),
       carrierOracleRequired: cp.carrierOracleRequired,
+      minTimeoutSeconds: cp.timeoutSeconds,
       notAfterSeconds: Math.floor(cp.quoteExpiresAt / 1000),
       minConfirmations: limits.minConfirmations,
     });

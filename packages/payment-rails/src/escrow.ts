@@ -108,6 +108,12 @@ export interface ExpectedEscrowPayment {
   buyer: Address;
   minAmountWei: bigint;
   carrierOracleRequired: boolean;
+  /**
+   * Lowest buyer refund timeout the store accepts. The buyer sets `timeoutSeconds` in createEscrow and
+   * `claimTimeoutRefund` pays them back once it passes, so a short timeout (e.g. 0) lets a buyer refund
+   * right after the order is marked paid. Required on purpose: callers must state the floor.
+   */
+  minTimeoutSeconds: number;
   /** Reject if the block was mined after this time (quote expiry, unix seconds). */
   notAfterSeconds?: number;
   minConfirmations?: number;
@@ -120,6 +126,7 @@ export type EscrowVerifyFailure =
   | 'event_not_found'
   | 'mismatch'
   | 'underpaid'
+  | 'timeout_too_short'
   | 'quote_expired'
   | 'insufficient_confirmations';
 
@@ -140,7 +147,7 @@ export async function verifyEscrowPayment(client: EscrowReceiptClient, exp: Expe
   if (receipt.status !== 'success') return { ok: false, reason: 'reverted' };
   if (!eqAddr(receipt.to, exp.escrowAddress)) return { ok: false, reason: 'wrong_contract' };
 
-  let found: { amount: bigint } | null = null;
+  let found: { amount: bigint; timeoutSeconds: bigint } | null = null;
   let sawEscrowEvent = false;
   for (const log of receipt.logs) {
     if (!eqAddr(log.address, exp.escrowAddress)) continue;
@@ -162,11 +169,14 @@ export async function verifyEscrowPayment(client: EscrowReceiptClient, exp: Expe
     ) {
       return { ok: false, reason: 'mismatch' };
     }
-    found = { amount: a.amount };
+    found = { amount: a.amount, timeoutSeconds: a.timeoutSeconds };
     break;
   }
   if (!found) return { ok: false, reason: sawEscrowEvent ? 'mismatch' : 'event_not_found' };
   if (found.amount < exp.minAmountWei) return { ok: false, reason: 'underpaid' };
+  if (!(exp.minTimeoutSeconds > 0) || found.timeoutSeconds < BigInt(Math.floor(exp.minTimeoutSeconds))) {
+    return { ok: false, reason: 'timeout_too_short' };
+  }
 
   const block = await client.getBlock({ blockNumber: receipt.blockNumber });
   const ts = Number(block.timestamp);

@@ -193,7 +193,16 @@ describe('escrow tx builder and receipt verification', () => {
     chain.addReceipt(txHash, { status, to, blockNumber: 10n, logs: [log] }, BigInt(NOW));
     return chain;
   }
-  const expected = { txHash, escrowAddress: escrow, escrowId, orderId: 'ord_1', merchant, buyer, minAmountWei: 1000n, carrierOracleRequired: true, notAfterSeconds: NOW };
+  const expected = { txHash, escrowAddress: escrow, escrowId, orderId: 'ord_1', merchant, buyer, minAmountWei: 1000n, carrierOracleRequired: true, minTimeoutSeconds: 86400, notAfterSeconds: NOW };
+
+  test('rejects a buyer-chosen refund timeout below the store floor', async () => {
+    // Buyer sends createEscrow with timeoutSeconds = 0, gets marked paid, then claimTimeoutRefund next block.
+    expect(await verifyEscrowPayment(chainWith({ timeoutSeconds: 0n }), expected)).toEqual({ ok: false, reason: 'timeout_too_short' });
+    expect(await verifyEscrowPayment(chainWith({ timeoutSeconds: 86399n }), expected)).toEqual({ ok: false, reason: 'timeout_too_short' });
+    expect((await verifyEscrowPayment(chainWith({ timeoutSeconds: 86400n * 2n }), expected)).ok).toBe(true);
+    // A missing or zero floor never passes.
+    expect(await verifyEscrowPayment(chainWith(), { ...expected, minTimeoutSeconds: 0 })).toEqual({ ok: false, reason: 'timeout_too_short' });
+  });
 
   test('accepts a matching receipt', async () => {
     expect(await verifyEscrowPayment(chainWith(), expected)).toEqual({ ok: true, amountWei: 1000n, blockNumber: 10n, blockTimestamp: NOW });
